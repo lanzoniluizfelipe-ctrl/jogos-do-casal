@@ -1,0 +1,60 @@
+/* ============================================
+   ANIMATIONS.CSS
+   ============================================ */
+
+body.no-animations *,
+body.no-animations *::before,
+body.no-animations *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.screen.active .result-card,
+.screen.active .profile-card,
+.screen.active .item-card,
+.screen.active .cat-card {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.9; }
+}
+
+.concentric.c1 { animation: breathe 6s ease-in-out infinite; }
+.concentric.c2 { animation: breathe 5s ease-in-out infinite 0.5s; }
+.concentric.c3 { animation: breathe 4.5s ease-in-out infinite 1s; }
+
+@keyframes selectPop {
+  0% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.2); }
+  100% { transform: translateY(-50%) scale(1.15); }
+}
+
+.participant-orb.pop {
+  animation: selectPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes checkSuccess {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-icon { animation: checkSuccess 0.45s ease forwards; }
+
+#side-menu {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .btn-go:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(201, 0, 72, 0.6);
+  }
+}

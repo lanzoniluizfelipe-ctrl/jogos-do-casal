@@ -1,0 +1,29 @@
+/* ============================================
+   LAYOUT.CSS - Estrutura e espaçamentos
+   ============================================ */
+
+.app-header {
+  flex-shrink: 0;
+}
+
+.screen {
+  flex: 1;
+}
+
+.screen-content {
+  flex: 1;
+}
+
+.home-center {
+  flex-shrink: 0;
+}
+
+/* Garante que o conteúdo não fique sob o header fixo */
+.screen > .screen-content {
+  padding-top: 8px;
+}
+
+/* Espaçamento seguro inferior */
+.screen-content {
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+}
