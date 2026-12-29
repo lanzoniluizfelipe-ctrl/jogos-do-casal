@@ -1,18 +1,30 @@
 # Amor com Putaria
 
-App de jogos íntimos para casais (+18).
+Aplicativo interativo de perguntas e desafios sexuais para casais adultos.
 
-## Link de acesso (navegador)
+## Como jogar
 
-**https://lanzoniluizfelipe-ctrl.github.io/jogos-do-casal/**
+Acesse: https://lanzoniluizfelipe-ctrl.github.io/jogos-do-casal/
 
-(Ative o GitHub Pages em Settings → Pages → Source: Deploy from branch `main`, pasta `/`.)
+## Funcionalidades
 
-## Instalar no celular
+- Tela inicial com círculos concêntricos e botão GO
+- Dois participantes personalizáveis (Kailainy & Luizfelipe)
+- Categorias: Leve, Quente, Difícil, Extremo, Personalizados
+- Sorteio real com animação
+- Banco de perguntas e desafios com CRUD
+- Favoritos, histórico e configurações
+- Persistência via LocalStorage
+- Design mobile-first
 
-1. Abra o link no Chrome (Android) ou Safari (iPhone)
-2. Menu → **Adicionar à tela inicial** / **Instalar app**
+## Estrutura
 
-## Sincronização
+```
+/
+├── index.html
+├── css/
+├── js/
+└── data/
+```
 
-No app: **Conta e nuvem** ou **Configurações** → configure um projeto Supabase gratuito para sincronizar entre celular e computador.
+Conteúdo adulto. Use com consentimento e respeito aos limites.
