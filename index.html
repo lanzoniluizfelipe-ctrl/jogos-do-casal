@@ -12,42 +12,45 @@
   <style>
     body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;
       background:#21000F;color:#fff;font-family:system-ui,sans-serif}
-    .box{text-align:center;padding:24px}
+    .box{text-align:center;padding:24px;max-width:360px}
     .spin{width:48px;height:48px;border:3px solid #C90048;border-top-color:transparent;
       border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
     @keyframes s{to{transform:rotate(360deg)}}
-    small{opacity:.7}
+    a{color:#ff7aa8}
+    small{opacity:.75;display:block;margin-top:12px;line-height:1.4}
   </style>
 </head>
 <body>
   <div class="box">
-    <div class="spin"></div>
+    <div class="spin" id="spin"></div>
     <p id="msg">Carregando o jogo…</p>
-    <small id="prog"></small>
+    <small id="hint"></small>
   </div>
   <script>
   (async function () {
     const msg = document.getElementById('msg');
-    const prog = document.getElementById('prog');
-    const TOTAL = 40;
-    try {
-      const texts = [];
-      for (let i = 0; i < TOTAL; i++) {
-        prog.textContent = (i+1) + '/' + TOTAL;
-        const r = await fetch('gparts/g' + i + '.txt?v=3');
-        if (!r.ok) throw new Error('HTTP ' + r.status + ' em g' + i);
-        texts.push(await r.text());
-      }
-      const b64 = texts.join('').trim();
-      const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      const html = new TextDecoder().decode(bin);
-      document.open();
-      document.write(html);
-      document.close();
-    } catch (e) {
-      console.error(e);
-      msg.innerHTML = 'Falha ao carregar.<br><small>' + e.message + '</small>';
+    const hint = document.getElementById('hint');
+    const candidates = [
+      'Amor-com-Putaria-CORRIGIDO.html',
+      'index%20(1).html',
+      'Jogos-do-Casal-4.2%20(1).html'
+    ];
+    for (const url of candidates) {
+      try {
+        msg.textContent = 'Carregando…';
+        const r = await fetch(url + '?v=fix');
+        if (!r.ok) continue;
+        const html = await r.text();
+        if (html.length < 1000) continue;
+        document.open();
+        document.write(html);
+        document.close();
+        return;
+      } catch (e) {}
     }
+    document.getElementById('spin').style.display = 'none';
+    msg.textContent = 'Não foi possível carregar o jogo automaticamente.';
+    hint.innerHTML = 'Abra direto: <a href="Amor-com-Putaria-CORRIGIDO.html">Amor-com-Putaria-CORRIGIDO.html</a>';
   })();
   </script>
 </body>
