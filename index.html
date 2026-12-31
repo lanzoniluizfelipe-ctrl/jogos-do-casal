@@ -1,220 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#21000F">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Amor c/ Putaria">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Amor com Putaria</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+      background:#21000F;color:#fff;font-family:system-ui,sans-serif}
+    .box{text-align:center;padding:24px}
+    .spin{width:48px;height:48px;border:3px solid #C90048;border-top-color:transparent;
+      border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
+    @keyframes s{to{transform:rotate(360deg)}}
+    small{opacity:.7}
+  </style>
 </head>
 <body>
-  <!-- Fundo animado -->
-  <div class="bg-waves">
-    <div class="wave wave-1"></div>
-    <div class="wave wave-2"></div>
-    <div class="wave wave-3"></div>
+  <div class="box">
+    <div class="spin"></div>
+    <p id="msg">Carregando o jogo…</p>
+    <small id="prog"></small>
   </div>
-
-  <!-- Header -->
-  <header class="app-header">
-    <div class="header-left">
-      <button class="btn-icon" id="menu-toggle" aria-label="Menu">☰</button>
-      <span class="category-label" id="current-category-label">Extremo</span>
-    </div>
-    <div class="header-right">
-      <button class="btn-icon" data-nav="settings" aria-label="Configurações">⚙</button>
-    </div>
-  </header>
-
-  <!-- Menu Overlay -->
-  <div id="menu-overlay"></div>
-
-  <!-- Side Menu -->
-  <nav id="side-menu">
-    <button class="menu-close-btn" id="menu-close">×</button>
-
-    <div class="menu-section">
-      <div class="menu-section-title">PERFIL</div>
-      <button class="menu-item" data-nav="profile"><span class="icon">👥</span> Nomes</button>
-    </div>
-
-    <div class="menu-section">
-      <div class="menu-section-title">SEUS DESAFIOS</div>
-      <button class="menu-item" data-nav="categories"><span class="icon">💕</span> Categorias</button>
-      <button class="menu-item" data-nav="home" onclick="DB.updateSettings({currentCategory:'leve'});App.updateCategoryLabel();"><span class="icon">💗</span> Leve</button>
-      <button class="menu-item" data-nav="home" onclick="DB.updateSettings({currentCategory:'quente'});App.updateCategoryLabel();"><span class="icon">🔥</span> Quente</button>
-      <button class="menu-item" data-nav="home" onclick="DB.updateSettings({currentCategory:'dificil'});App.updateCategoryLabel();"><span class="icon">🌶️</span> Difícil</button>
-      <button class="menu-item" data-nav="home" onclick="DB.updateSettings({currentCategory:'extremo'});App.updateCategoryLabel();"><span class="icon">💀</span> Extremo</button>
-      <button class="menu-item" data-nav="custom-content"><span class="icon">✨</span> Seus desafios</button>
-    </div>
-
-    <div class="menu-section">
-      <div class="menu-section-title">BANCO DE CONTEÚDO</div>
-      <button class="menu-item" data-nav="admin-questions"><span class="icon">❓</span> Perguntas</button>
-      <button class="menu-item" data-nav="admin-challenges"><span class="icon">🔥</span> Desafios</button>
-      <button class="menu-item" data-nav="admin-categories"><span class="icon">📁</span> Categorias</button>
-    </div>
-
-    <div class="menu-section">
-      <div class="menu-section-title">OUTROS</div>
-      <button class="menu-item" data-nav="favorites"><span class="icon">❤️</span> Favoritos</button>
-      <button class="menu-item" data-nav="history"><span class="icon">📜</span> Histórico</button>
-      <button class="menu-item" data-nav="settings"><span class="icon">⚙️</span> Configurações</button>
-    </div>
-  </nav>
-
-  <!-- ==================== TELAS ==================== -->
-
-  <!-- HOME -->
-  <section id="screen-home" class="screen active">
-    <div class="home-center">
-      <div class="concentric c1"></div>
-      <div class="concentric c2"></div>
-      <div class="concentric c3"></div>
-      <div class="concentric c4"></div>
-
-      <div class="participant-orb left" id="orb-left">Kailainy</div>
-      <button class="btn-go" id="btn-go">GO</button>
-      <div class="participant-orb right" id="orb-right">Luizfelipe</div>
-    </div>
-  </section>
-
-  <!-- RESULTADO -->
-  <section id="screen-result" class="screen hidden">
-    <div class="result-card" id="result-card-content">
-      <!-- Preenchido via JS -->
-    </div>
-  </section>
-
-  <!-- PERFIL -->
-  <section id="screen-profile" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Participantes</div>
-      <div id="profile-content"></div>
-    </div>
-  </section>
-
-  <!-- CATEGORIAS -->
-  <section id="screen-categories" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Escolha a categoria</div>
-      <div class="cat-grid" id="categories-grid"></div>
-    </div>
-  </section>
-
-  <!-- ADMIN PERGUNTAS -->
-  <section id="screen-admin-questions" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">
-        Perguntas
-        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;" onclick="Admin.openAddQuestion()">+ Nova</button>
-      </div>
-      <div class="search-bar">
-        <input type="text" id="search-questions" placeholder="Buscar...">
-      </div>
-      <div class="card-list" id="admin-questions-list"></div>
-    </div>
-  </section>
-
-  <!-- ADMIN DESAFIOS -->
-  <section id="screen-admin-challenges" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">
-        Desafios
-        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px;" onclick="Admin.openAddChallenge()">+ Novo</button>
-      </div>
-      <div class="search-bar">
-        <input type="text" id="search-challenges" placeholder="Buscar...">
-      </div>
-      <div class="card-list" id="admin-challenges-list"></div>
-    </div>
-  </section>
-
-  <!-- ADMIN CATEGORIAS -->
-  <section id="screen-admin-categories" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Categorias</div>
-      <div class="card-list" id="admin-categories-list"></div>
-    </div>
-  </section>
-
-  <!-- FAVORITOS -->
-  <section id="screen-favorites" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Favoritos</div>
-      <div id="favorites-list"></div>
-    </div>
-  </section>
-
-  <!-- HISTÓRICO -->
-  <section id="screen-history" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Histórico</div>
-      <div id="history-list"></div>
-    </div>
-  </section>
-
-  <!-- CONFIGURAÇÕES -->
-  <section id="screen-settings" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Configurações</div>
-      <div id="settings-content"></div>
-    </div>
-  </section>
-
-  <!-- CONTEÚDO PERSONALIZADO -->
-  <section id="screen-custom-content" class="screen hidden">
-    <div class="screen-content">
-      <div class="section-title">Seus Desafios</div>
-      <div id="custom-content-area"></div>
-    </div>
-  </section>
-
-  <!-- Overlay de sorteio -->
-  <div class="spin-overlay" id="spin-overlay">
-    <div class="spin-circles">
-      <div class="c c1"></div>
-      <div class="c c2"></div>
-      <div class="c c3"></div>
-    </div>
-    <div class="spin-text" id="spin-text">Sorteando...</div>
-  </div>
-
-  <!-- Modal genérico -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal" id="modal-box"></div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
-
-  <!-- Scripts -->
-  <script src="data/initial-data.js"></script>
-  <script src="js/database.js"></script>
-  <script src="js/randomizer.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/administration.js"></script>
-  <script src="js/favorites.js"></script>
-  <script src="js/history.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/app.js"></script>
-
   <script>
-    // Busca em tempo real
-    document.getElementById('search-questions')?.addEventListener('input', (e) => {
-      Admin.currentFilter.search = e.target.value;
-      Admin.renderQuestions();
-    });
-    document.getElementById('search-challenges')?.addEventListener('input', (e) => {
-      Admin.currentFilter.search = e.target.value;
-      Admin.renderChallenges();
-    });
+  (async function () {
+    const msg = document.getElementById('msg');
+    const prog = document.getElementById('prog');
+    const TOTAL = 40;
+    try {
+      const texts = [];
+      for (let i = 0; i < TOTAL; i++) {
+        prog.textContent = (i+1) + '/' + TOTAL;
+        const r = await fetch('gparts/g' + i + '.txt?v=3');
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' em g' + i);
+        texts.push(await r.text());
+      }
+      const b64 = texts.join('').trim();
+      const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const html = new TextDecoder().decode(bin);
+      document.open();
+      document.write(html);
+      document.close();
+    } catch (e) {
+      console.error(e);
+      msg.innerHTML = 'Falha ao carregar.<br><small>' + e.message + '</small>';
+    }
+  })();
   </script>
 </body>
 </html>
